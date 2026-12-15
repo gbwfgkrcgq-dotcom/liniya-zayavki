@@ -104,7 +104,10 @@ const sorted=(o,a)=>[...a].sort((x,y)=>(o.pos[x.id]??1e6)-(o.pos[y.id]??1e6)||x.
 function groups(o){
   const by=new Map(),un=[];
   for(const j of o.jobs){const r=find(S.rules,j);if(r){by.has(r.d)||by.set(r.d,[]);by.get(r.d).push(j)}else un.push(j)}
-  return {list:S.districts.filter(d=>by.has(d.id)).map(d=>({d,jobs:sorted(o,by.get(d.id))})),un:sorted(o,un)};
+  // Считаем все заявки района, а не остаток: иначе район съезжал бы вниз прямо во время работы. Закрытые идут в конец.
+  const list=S.districts.filter(d=>by.has(d.id)).map(d=>({d,jobs:sorted(o,by.get(d.id))}));
+  const closed=g=>!g.jobs.some(j=>outstanding(o,j));
+  return {list:list.sort((a,b)=>closed(a)-closed(b)||b.jobs.length-a.jobs.length),un:sorted(o,un)};
 }
 const pending=o=>{const m=new Map();for(const j of groups(o).un)if(!skip.has(key(j))){m.has(key(j))||m.set(key(j),new Set());m.get(key(j)).add(j.house)}return [...m].map(([k,h])=>({k,houses:[...h].sort(byHouse)}))};
 const addr=j=>street(key(j))+', '+j.house;
@@ -156,7 +159,7 @@ function nowCard(o,G,x){
   const details=`<h2>${esc(addr(j))}</h2><div class="info f w"><span>${brief(j)}</span>${meter(j)}</div>
   ${[j.note,s.note&&"Моя заметка · "+s.note].filter(Boolean).map(t=>`<p class="note">${esc(t)}</p>`).join('')}
   ${j.name||j.phone?`<div class="person f">${icon('user-round',17)}${[j.name&&esc(cap(j.name)),j.phone&&esc(tel(j.phone))].filter(Boolean).join(' · ')}</div>`:''}`;
-  return `<article class="now"><div class="f caption">${tag}<span class="area">${esc(d.name)}</span><button aria-label="Подробности заявки" data-act="detail" data-id="${id}">${icon('ellipsis',23)}</button></div>
+  return `<article class="now"><div class="f caption">${tag}<span class="area" style="--k:${PAL[d.c]}">${esc(d.name)}</span><button aria-label="Подробности заявки" data-act="detail" data-id="${id}">${icon('ellipsis',23)}</button></div>
   ${details}
   <div class="act ${j.phone?'':'single'}">${link(j)}${call(j)}<button class="awayBtn" data-act="st" data-s="${s.s?'later':'away'}" data-id="${id}">${icon('clock-3',18)}${s.s?'Перенести':'Не дома'}</button><button class="doneBtn" data-act="st" data-s="done" data-id="${id}">${icon('check',22)}Сделано</button></div></article>`;
 }
@@ -185,7 +188,7 @@ function listHtml(o){
     const left=jobs.filter(j=>outstanding(o,j)).length;
     const count=q||filter!=='all'?cnt(rows.length):left?'Осталось '+left:'Закрыто';
     return `<section style="--k:${k}">
-      <div class="band"><h3>${esc(name)}</h3><span class="n">${count}</span></div>
+      <div class="band"><h3>${esc(name)}</h3><span class="n ${left?'':'zero'}">${count}</span></div>
       ${rows.join('')}
     </section>`;
   };
@@ -231,7 +234,7 @@ assign(){
   <div class="pad f w"><input id="nd" class="g" style="flex-basis:115px" placeholder="Новый район" aria-label="Новый район"><button class="k" data-act="pick">Добавить и выбрать</button></div>`;
 },
 dir(){
-  return head('Районы')+`<p class="pad">Порядок районов задаёт маршрут.</p>${S.districts.map((d,i)=>`<div class="d" style="--k:${PAL[d.c]}"><div class="f w"><input data-name="${esc(d.id)}" value="${esc(d.name)}" aria-label="Название района"><button data-act="up" data-d="${esc(d.id)}" ${i?'':'disabled'}>Выше</button><button data-act="color" data-d="${esc(d.id)}">Цвет</button><button data-act="del" data-d="${esc(d.id)}">Удалить</button></div>
+  return head('Районы')+`<p class="pad">В маршруте сверху районы, где больше заявок. Если поровну, порядок как здесь.</p>${S.districts.map((d,i)=>`<div class="d" style="--k:${PAL[d.c]}"><div class="f w"><input data-name="${esc(d.id)}" value="${esc(d.name)}" aria-label="Название района"><button data-act="up" data-d="${esc(d.id)}" ${i?'':'disabled'}>Выше</button><button data-act="color" data-d="${esc(d.id)}">Цвет</button><button data-act="del" data-d="${esc(d.id)}">Удалить</button></div>
   ${S.rules.map((r,n)=>r.d===d.id?`<div class="f sb"><span>${esc(street(r.key))}: ${esc(scope(r))}</span><button data-act="unrule" data-n="${n}">Убрать</button></div>`:'').join('')}</div>`).join('')}
   <div class="pad"><div class="f w"><input id="nd" class="g" style="flex-basis:115px" placeholder="Новый район" aria-label="Новый район"><button class="k" data-act="addd">Добавить</button></div><p class="err" id="derr" role="alert" style="margin:10px 0"></p>
   <p style="margin:16px 0 10px">Копия пригодится, если сменишь телефон. В ней только районы и улицы, без заявок.</p><div class="f w"><button data-act="export">Скачать копию</button><label class="b" for="imp">Загрузить копию</label></div></div>`;

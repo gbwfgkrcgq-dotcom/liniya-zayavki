@@ -1,4 +1,4 @@
-const PRE='liniya-zayavki-',C=PRE+'v2';
+const PRE='liniya-zayavki-',C=PRE+'v3';
 const FILES=['./','index.html','style.css','lighthouse.svg','onest-latin.woff2','onest-cyrillic.woff2',
   'manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{

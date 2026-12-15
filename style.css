@@ -140,9 +140,12 @@ nav [aria-current] svg{stroke-width:2.35}
 .cycle:focus-within{outline:2px solid var(--accent)}
 .item{scroll-margin-block:74px 12px}
 .st{border-bottom:1px solid #284453}
-.marker{height:30px;width:30px;border-radius:50%;background:#18394c;color:#b1ccdf}
-.selected .marker{color:var(--on);background:var(--accent)}
-.done .marker{color:var(--accent)}
+.marker{height:30px;width:30px;border-radius:50%;background:var(--k);color:var(--on)}
+.selected .marker{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--k)}
+.done .marker{color:var(--k);background:none;border:2px solid var(--k);opacity:.6}
+.band h3{color:var(--k)}
+.band .n:not(.zero){color:var(--on);background:var(--k);border-radius:20px;padding:3px 10px;font-weight:700}
+.area:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--k);margin-right:6px}
 .mini{border:none;background:none;color:var(--muted)}
 .live{color:#ffb591}
 .area{border-left:1px solid #ffffff36;padding-left:9px;color:var(--muted);font-size:13px}
