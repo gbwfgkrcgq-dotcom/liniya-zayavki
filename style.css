@@ -67,7 +67,7 @@ section{margin:0 var(--p) 17px}
 .band .n{color:var(--muted);font-size:13px;flex-shrink:0}
 .item{position:relative}
 .st{display:flex;align-items:center;gap:6px}
-.st>button{padding:13px 0;background:none;text-align:left;border:0;flex:1;display:grid;grid-template-columns:auto 1fr auto;gap:11px;min-height:70px}
+.st>.row{padding:13px 0;background:none;text-align:left;border:0;flex:1;display:grid;grid-template-columns:1fr auto;gap:11px;min-height:70px}
 .st>button>.icon{color:var(--muted)}
 .st>button[aria-expanded=true]>.icon{transform:rotate(180deg)}
 .st b{font-size:16px;letter-spacing:-.02em;font-weight:690}
@@ -140,8 +140,8 @@ nav [aria-current] svg{stroke-width:2.35}
 .cycle:focus-within{outline:2px solid var(--accent)}
 .item{scroll-margin-block:74px 12px}
 .st{border-bottom:1px solid #284453}
-.marker{height:30px;width:30px;border-radius:50%;background:var(--k);color:var(--on)}
-.selected .marker{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--k)}
+.marker{height:32px;width:32px;border-radius:50%;background:var(--k);color:var(--on);font-size:14px;font-weight:750}
+.st>.tick{width:44px;height:44px;padding:0;border:0;background:none;flex:none;margin-left:-6px}
 .done .marker{color:var(--k);background:none;border:2px solid var(--k);opacity:.6}
 .band h3{color:var(--k)}
 .band .n:not(.zero){color:var(--on);background:var(--k);border-radius:20px;padding:3px 10px;font-weight:700}
@@ -171,3 +171,13 @@ button[data-act="del"],button[data-act="delo"]{color:var(--hot)}
   .person{margin-top:7px;padding-top:7px}.act{margin-top:11px}
   .import{padding-block:12px}.in{margin:10px 0}.hint{margin-top:12px}
 }
+
+/* Маршрут по нескольким точкам */
+.leg{margin:-9px var(--p) 0;position:relative;background:var(--panel);border-radius:var(--r);padding:var(--p)}
+.leg>*+*{margin-top:10px}.leg .f label{flex:1 1 0;font-size:13px;color:var(--muted)}
+select{font:inherit;font-size:16px;color:var(--ink);background:#102a3c;border:1px solid var(--line);border-radius:var(--btn);min-height:44px;width:100%;padding:8px;margin-top:4px;text-overflow:ellipsis}
+.cycle select{margin:0}select:focus-visible{outline:3px solid var(--accent)}
+.leg .me{display:flex;align-items:center;gap:9px;min-height:44px;font-size:14px}.me input{width:22px;min-height:22px;height:22px;margin:0;accent-color:var(--accent)}
+.leg>.b{width:100%;min-height:50px;border-radius:30px;font-size:15px}
+.band .way{width:44px;padding:0;border:0;background:none;color:var(--k)}
+.hint a{color:inherit}
