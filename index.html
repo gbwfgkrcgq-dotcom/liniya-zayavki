@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Линия: заявки по районам</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Вставь наряд, и заявки разложатся по районам со ссылками в 2ГИС.">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Линия"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;900&family=Sofia+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#ffd400;color:#111;font:17px/1.4 "Sofia Sans",system-ui,-apple-system,sans-serif;overflow-x:clip}
+p,h1,h2,h3{margin:0}
+h1,h2,h3,.n{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:900;line-height:.95;overflow-wrap:anywhere}
+#app{max-width:620px;min-height:100vh;min-height:100dvh;margin:auto;background:#fff;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+button,.b,input,select,textarea{font:inherit;color:#111;border-radius:0;min-height:46px;border:2px solid #111;background:#fff;padding:8px 14px}
+button,.b{cursor:pointer;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:disabled{opacity:.35}
+.y{background:#ffd400;border-color:#ffd400}.k{background:#111;color:#fff}
+:focus-visible{outline:3px solid #0062d1;outline-offset:2px}.blk :focus-visible,.band:focus-visible,.tile:focus-visible{outline-color:#fff;outline-offset:-5px}
+.f{display:flex;gap:8px;align-items:center}.w{flex-wrap:wrap}.sb{justify-content:space-between}.g{flex:1 1 0}
+.blk{background:#111;color:#fff}.pad{padding:18px}
+header.blk{padding:calc(18px + env(safe-area-inset-top)) 18px 18px}
+header h1{font-size:38px}.big{font-size:56px}
+.blk .ghost{background:#111;color:#fff;border-color:#fff}
+.tools{padding:12px 18px;border-bottom:2px solid #111}.tools input{flex:1 1 130px}
+.now{background:#ffd400;padding:18px}.now h2{font-size:44px;margin:4px 0}.now .act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.now .act .b,.now .act button{padding:8px 4px}
+.now button:not(.k),.now a:not(.k){background:transparent}
+.band{padding:13px 18px;color:#fff;display:flex;align-items:end;justify-content:space-between;gap:12px}.band h3{font-size:42px}.band .n{font-size:58px}
+.st{position:relative;padding:8px 16px 8px 50px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.st:before{content:"";position:absolute;left:24px;top:0;bottom:0;width:6px;background:var(--k)}
+.st:after{content:"";position:absolute;left:17px;top:22px;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--k);pointer-events:none}
+.st.done:after{background:var(--k)}.st.away:after,.st.later:after{border-radius:0;background:#ffd400}
+.st>button{border:0;padding:4px 0;flex:1;display:block;text-align:left;font-weight:400;background:none}
+.st b{font-size:20px}.st.done b{text-decoration:line-through}
+.tag{display:inline-block;background:#ffd400;padding:0 7px;font-weight:700}
+.more{position:relative;padding:2px 16px 18px 50px}.more:before{content:"";position:absolute;left:24px;top:0;bottom:0;width:6px;background:var(--k)}
+.more>*+*{margin-top:10px}.more textarea{width:100%;min-height:74px}
+.hot{color:#b80024;font-weight:700}.cold{color:#0055b8;font-weight:700}
+.seg button{flex:1 1 0;padding:8px 4px}
+.rng{display:flex;align-items:end;gap:10px;margin-top:16px}.rng label{width:112px;flex:none}.rng input{width:100%;font:900 60px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;border:0;border-bottom:4px solid #111;padding:0;height:66px}.rng i{flex:1;height:8px;background:#111;margin-bottom:28px}
+.hs label{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding-right:14px;font-weight:700}.hs input{width:24px;height:24px;min-height:0;accent-color:#111}
+.tiles{display:grid;grid-template-columns:1fr 1fr}.tile{color:#fff;border:0;min-height:104px;padding:12px 14px;align-items:end;justify-content:start;text-align:left}.tile h3{font-size:34px}
+.err{color:#b80024;font-weight:700}.err:empty{display:none}.err.pad{padding-bottom:0}
+textarea.in{width:100%;height:36vh;min-height:200px;margin:14px 0}
+.d{border-left:14px solid var(--k);border-bottom:2px solid #111;padding:14px}.d>*+*{margin-top:8px}.d input{flex:1 1 160px;font-weight:700}
+#toast{position:fixed;z-index:5;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:596px;margin:auto;background:#111;color:#fff;border:2px solid #ffd400;padding:10px 12px}
+</style></head><body>
+<div id="app"></div>
+<div id="toast" class="f sb" role="status" hidden><span></span><button id="undo" class="y">Вернуть</button></div>
+<input id="file" type="file" accept=".txt,.csv,text/plain" hidden><input id="imp" type="file" accept=".json,application/json" hidden>
+<script>
+{
+const norm=s=>s.toUpperCase().replace(/Ё/g,'Е').replace(/^\s*(УЛИЦА|УЛ\.?)\s+/,'').replace(/\s+/g,' ').trim();
+const LOW=new Set('ЛЕТ ПРОЕЗД ПРОСПЕКТ УЛИЦА ПЕРЕУЛОК БУЛЬВАР ШОССЕ'.split(' '));
+const cap=s=>s.split(' ').map(w=>LOW.has(w.toUpperCase())?w.toLowerCase():w.toLowerCase().replace(/(^|-)(.)/g,(m,a,b)=>a+b.toUpperCase())).join(' ');
+// В наряде имя стоит после фамилии, на карте наоборот
+const FIRST=/^(\S+) (АКАДЕМИКА|ВИТАЛИЯ|МАРШАЛА|ГЕНЕРАЛА|АДМИРАЛА|КАПИТАНА)$/;
+const nice=s=>cap(s.replace(FIRST,'$2 $1'));
+function parse(raw){
+  const t=raw.replace(/ /g,' ').replace(/\r\n?|\n/g,' ');
+  const re=/(?:^|\s)(\d{1,3})\s+([А-ЯЁ][А-ЯЁ.\- ]*?)\s*,\s*([^,]+?)\s*,\s*д\.\s*([^,\s]+)(?:\s*,\s*(?:кор|корп|стр)\.?\s*([^,\s]+))?(?:\s*,\s*кв\.?\s*(\S+))?/gi;
+  const m=[...t.matchAll(re)];
+  const no=(t.match(/Номер\s+(\d+)/i)||[])[1]||'',date=(t.match(/Дата\s+(\d\d\.\d\d\.\d{4})/i)||[])[1]||'';
+  const jobs=m.map((x,i)=>{
+    const rest=t.slice(x.index+x[0].length,i+1<m.length?m[i+1].index:t.length);
+    const corp=x[5]||'';
+    const house=x[4].toLowerCase()+(corp?(/^\d/.test(corp)?'/':'')+corp.toLowerCase():'');
+    const j={n:+x[1],city:norm(x[2]),street:norm(x[3]),house,flat:x[6]||'',name:'',phone:'',work:'',hot:'',cold:'',note:''};
+    const ph=rest.match(/(?:\+?7|8)[\s\-()]*(?:\d[\s\-()]*){9}\d(?!\d)/);
+    if(ph){
+      j.name=rest.slice(0,ph.index).trim();
+      j.phone='8'+ph[0].replace(/\D/g,'').slice(1);
+      const tail=rest.slice(ph.index+ph[0].length),q=tail.match(/^[ \t]?([^\d]*?)[ \t](\d{0,2})[ \t](\d{0,2})(?:[ \t]+(.*))?$/);
+      if(q){j.work=q[1].trim();j.hot=q[2];j.cold=q[3];j.note=(q[4]||'').trim()}else j.note=tail.trim();
+    }else j.note=rest.trim();
+    if(/^собственник$/i.test(j.name))j.name='';
+    j.id=[no,j.n,j.street,j.house,j.flat].join(':');
+    return j;
+  });
+  const seen=new Set(jobs.map(j=>j.n)),max=Math.max(0,...seen),miss=[];
+  for(let i=1;i<=max;i++)if(!seen.has(i))miss.push(i);
+  return {no,date,jobs,miss};
+}
+const key=j=>j.city+'|'+j.street;
+const num=h=>parseInt(h,10)||0;
+const hits=(r,h)=>r.kind==='all'||(r.kind==='houses'?r.houses.includes(h):num(h)>=r.from&&(!r.to||num(h)<=r.to)&&(!r.par||num(h)%2===(r.par==='odd'?1:0)));
+// Новое правило важнее старого, «вся улица» действует последней
+const find=(rules,j)=>{const a=rules.filter(r=>r.key===key(j)&&hits(r,j.house));return a.find(r=>r.kind!=='all')||a[0]};
+const gis=j=>'https://2gis.ru/p_kamchatskiy/search/'+encodeURIComponent((/ПЕТРОПАВЛОВСК/.test(j.city)?'':cap(j.city)+', ')+nice(j.street)+', '+j.house);
+const $=s=>document.querySelector(s),KEY='liniya-zayavki-v1',app=$('#app');
+const PAL=['#d4002a','#7a2bbf','#0062d1','#a34700','#00784f','#c2006b','#00707a','#4b4f57','#5a6500','#33339c'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let S={districts:['Центр','4 км','6 км','8 км','Горизонт','Северо-Восток'].map((name,i)=>({id:'d'+i,name,c:i})),rules:[],orders:[],cur:null};
+let view='main',open=null,query='',prev=null,timer,skip=new Set(),A=null,bad='',pushed=false,own=false;
+const validDir=o=>o&&Array.isArray(o.districts)&&Array.isArray(o.rules)&&o.districts.every(d=>d&&typeof d.id==='string'&&typeof d.name==='string')&&o.rules.every(r=>r&&typeof r.key==='string'&&o.districts.some(d=>d.id===r.d)&&(r.kind==='all'||r.kind==='houses'&&Array.isArray(r.houses)&&r.houses.every(h=>typeof h==='string')||r.kind==='range'&&Number.isFinite(r.from)&&Number.isFinite(r.to)));
+const colors=ds=>ds.map((d,i)=>({...d,c:Number.isInteger(d.c)&&d.c>=0?d.c%PAL.length:i%PAL.length}));
+try{const o=JSON.parse(localStorage.getItem(KEY));if(validDir(o)&&Array.isArray(o.orders))S={...S,...o,districts:colors(o.districts)}}catch(e){bad='Браузер не даёт сохранять данные. Открой ссылку в Safari или Chrome, не в приватном окне.'}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));bad=''}catch(e){bad='Не удалось сохранить. После закрытия изменения пропадут.'}};
+const toast=t=>{$('#toast span').textContent=t;$('#undo').hidden=!prev;$('#toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,6000)};
+const change=(text,fn)=>{prev=JSON.stringify(S);fn();save();render();if(text)toast(text)};
+const plural=(n,a,b,c)=>n+' '+(n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c);
+const cnt=n=>plural(n,'заявка','заявки','заявок');
+const tel=p=>p.replace(/^(\d)(\d{3})(\d{3})(\d\d)(\d\d)$/,'$1 $2 $3-$4-$5');
+const street=k=>{const [c,s]=k.split('|');return nice(s||'')+(/ПЕТРОПАВЛОВСК/.test(c)?'':' ('+cap(c)+')')};
+const byHouse=(a,b)=>num(a)-num(b)||a.localeCompare(b,'ru',{numeric:true});
+const scope=r=>r.kind==='all'?'вся улица':r.kind==='houses'?(r.houses.length>1?'дома ':'дом ')+r.houses.join(', '):'дома с '+r.from+(r.to?' по '+r.to:' и дальше')+(r.par==='odd'?', нечётные':r.par==='even'?', чётные':'');
+const cur=()=>S.orders.find(o=>o.id===S.cur);
+const title=o=>'Наряд '+(o.date?o.date.slice(0,5):o.no.replace(/^0+/,''));
+const st=(o,j)=>(o.st[j.id]||{});
+const put=(o,id,v)=>{o.st[id]={...o.st[id],...v}};
+const LABEL={done:'Сделано',away:'Не дома',later:'Перенесли'};
+const sorted=(o,a)=>[...a].sort((x,y)=>(o.pos[x.id]??1e6)-(o.pos[y.id]??1e6)||x.street.localeCompare(y.street,'ru')||byHouse(x.house,y.house)||num(x.flat)-num(y.flat));
+function groups(o){
+  const by=new Map(),un=[];
+  for(const j of o.jobs){const r=find(S.rules,j);if(r){by.has(r.d)||by.set(r.d,[]);by.get(r.d).push(j)}else un.push(j)}
+  return {list:S.districts.filter(d=>by.has(d.id)).map(d=>({d,jobs:sorted(o,by.get(d.id))})),un:sorted(o,un)};
+}
+const pending=o=>{const m=new Map();for(const j of groups(o).un)if(!skip.has(key(j))){m.has(key(j))||m.set(key(j),new Set());m.get(key(j)).add(j.house)}return [...m].map(([k,h])=>({k,houses:[...h].sort(byHouse)}))};
+const addr=j=>street(key(j))+', '+j.house;
+const sub=j=>[j.flat&&'кв. '+j.flat,j.note].filter(Boolean).join(', ');
+const dev=j=>[j.work&&esc(j.work),j.hot&&`<span class="hot">горячих ${esc(j.hot)}</span>`,j.cold&&`<span class="cold">холодных ${esc(j.cold)}</span>`].filter(Boolean).join(', ');
+const link=(j,c,t='2ГИС')=>`<a class="b ${c}" href="${esc(gis(j))}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+const call=(j,c)=>j.phone?`<a class="b ${c}" href="tel:+7${esc(j.phone.slice(1))}">Позвонить</a>`:'';
+
+function nowCard(o,G){
+  const all=G.list.flatMap(g=>g.jobs.map(j=>({j,d:g.d}))),free=all.filter(x=>!st(o,x.j).s);
+  const x=free.find(x=>x.j.id===o.now)||free[0]||all.find(x=>st(o,x.j).s==='away');
+  if(!x)return all.length&&!G.un.length?'<div class="now"><h2>Наряд закрыт</h2><p>Все заявки отмечены.</p></div>':'';
+  const {j,d}=x,s=st(o,j);
+  return `<div class="now"><p>Сейчас, ${esc(d.name)}${s.s?': '+LABEL[s.s].toLowerCase():''}</p><h2>${esc(addr(j))}</h2>
+  <p>${[j.flat&&'кв. '+esc(j.flat),j.work&&esc(j.work.toLowerCase()),j.hot&&'горячих '+esc(j.hot),j.cold&&'холодных '+esc(j.cold)].filter(Boolean).join(', ')}</p>
+  ${j.note?`<p><b>${esc(j.note)}</b></p>`:''}${s.note?`<p><b>Моя заметка: ${esc(s.note)}</b></p>`:''}
+  <p>${[j.name&&esc(cap(j.name)),j.phone&&esc(tel(j.phone))].filter(Boolean).join(', ')}</p>
+  <div class="act">${link(j,'k','Открыть в 2ГИС')}${call(j,'')}<button data-act="st" data-s="away" data-id="${esc(j.id)}">Не дома</button><button class="k" data-act="st" data-s="done" data-id="${esc(j.id)}">Сделано</button></div></div>`;
+}
+function stop(o,j,canMove,i,n){
+  const s=st(o,j),id=esc(j.id),op=open===j.id;
+  return `<div class="st ${s.s||''}"><button data-act="open" data-id="${id}" aria-expanded="${op}"><b>${esc(addr(j))}</b><br>${esc(sub(j))}${s.s&&s.s!=='done'?` <span class="tag">${LABEL[s.s]}</span>`:''}${s.note?`<br>Моя заметка: ${esc(s.note)}`:''}</button>${link(j,'k')}</div>`+(!op?'':`<div class="more"><p>${dev(j)}</p><p>${[j.name&&esc(cap(j.name)),j.phone?esc(tel(j.phone)):'Телефона нет'].filter(Boolean).join(', ')}</p>
+  <div class="f w">${['done','away','later'].map(x=>`<button class="${s.s===x?'y':''}" aria-pressed="${s.s===x}" data-act="st" data-s="${x}" data-id="${id}">${x==='later'?'Перенести':LABEL[x]}</button>`).join('')}</div>
+  <textarea data-note="${id}" placeholder="Моя заметка" aria-label="Моя заметка">${esc(s.note||'')}</textarea>
+  <div class="f w">${call(j,'')}${canMove&&!s.s?`<button data-act="now" data-id="${id}">Ехать сюда</button>`:''}${canMove?`<button data-act="mv" data-by="-1" data-id="${id}" ${i?'':'disabled'}>Выше</button><button data-act="mv" data-by="1" data-id="${id}" ${i<n-1?'':'disabled'}>Ниже</button>`:''}<button data-act="edit" data-id="${id}">Район</button></div></div>`);
+}
+function listHtml(o){
+  const G=groups(o),q=query.trim().toLowerCase().replace(/ё/g,'е'),dg=q.replace(/\D/g,'');
+  const ok=j=>!q||[addr(j),'кв. '+j.flat,j.name,j.note,st(o,j).note||''].join(' ').toLowerCase().replace(/ё/g,'е').includes(q)||/^[\d\s+()\-]+$/.test(q)&&dg.length>2&&j.phone.includes(dg.replace(/^[78](?=\d{3})/,''));
+  const sec=(name,k,jobs,mv)=>{const vis=jobs.filter(ok),left=jobs.filter(j=>st(o,j).s!=='done').length;return vis.length?`<section><div class="band" style="background:${k}"><h3>${esc(name)}</h3><span class="n" aria-label="осталось ${left}">${left}</span></div><div style="--k:${k}">${vis.map(j=>stop(o,j,mv&&!q,jobs.indexOf(j),jobs.length)).join('')}</div></section>`:''};
+  const un=new Set(G.un.map(key)).size;
+  const h=G.list.map(g=>sec(g.d.name,PAL[g.d.c],g.jobs,true)).join('')+sec('Без района','#111',G.un,false);
+  return (q?'':(un?`<div class="pad"><button class="k" style="width:100%" data-act="sort">Выбрать районы: ${plural(un,'улица','улицы','улиц')}</button></div>`:'')+nowCard(o,G))+(h||'<p class="pad">Ничего не нашлось.</p>');
+}
+const head=(t,back=true,extra='')=>`<header class="blk f sb"><h1>${t}</h1>${back?'<button class="ghost" data-act="back">Закрыть</button>':extra}</header>`;
+const V={
+main(){
+  const o=cur();if(!o)return V.load();
+  const done=o.jobs.filter(j=>st(o,j).s==='done').length;
+  return `<header class="blk f sb"><div><h1>${esc(title(o))}</h1><p>Сделано ${done} из ${o.jobs.length}</p></div><button class="y" data-act="go" data-v="load">Новый наряд</button></header>
+  <div class="tools f w"><input id="q" type="search" placeholder="Адрес или телефон" aria-label="Поиск" value="${esc(query)}"><button data-act="go" data-v="dir">Районы</button><button data-act="go" data-v="hist">История</button></div>
+  ${o.miss.length?`<p class="err pad">Не удалось прочитать строки: ${o.miss.join(', ')}. Проверь их в исходном наряде.</p>`:''}<div id="list">${listHtml(o)}</div>`;
+},
+load(){
+  return head('Новый наряд',!!cur(),'<button class="ghost" data-act="go" data-v="dir">Районы</button>')+`<div class="pad"><p>Скопируй наряд целиком и вставь сюда.</p><textarea id="txt" class="in" aria-label="Текст наряда" placeholder="Текст наряда"></textarea>
+  <p class="err" id="lerr" role="alert"></p><div class="f w" style="margin-top:10px"><button class="y g" style="flex-basis:100%;min-height:58px" data-act="parse">Разложить по районам</button><button data-act="paste">Вставить из буфера</button><label class="b" for="file">Открыть файл</label></div>
+  <p style="margin-top:16px">Наряды хранятся только на этом устройстве.</p></div>`;
+},
+assign(){
+  const {k,houses,edit}=A,seg=(v,t)=>`<button class="${A.kind===v?'k':''}" aria-pressed="${A.kind===v}" data-act="kind" data-k="${v}">${t}</button>`,par=(v,t)=>`<button class="${A.par===v?'k':''}" aria-pressed="${A.par===v}" data-act="par" data-k="${v}">${t}</button>`;
+  const left=edit?0:pending(cur()).length;
+  return `<header class="blk"><div class="f sb"><p>${edit?'Сменить район':'Новая улица, осталось '+left}</p><button class="ghost" data-act="${edit?'back':'skip'}">${edit?'Закрыть':'Позже'}</button></div><h1 class="big">${esc(street(k))}</h1><p>В наряде: ${esc(houses.join(', '))}</p></header>
+  <div class="pad"><div class="f seg">${seg('all',!edit&&S.rules.some(r=>r.key===k)?'Остальная':'Вся улица')}${seg('range','Часть')}${seg('houses','Дома')}</div>
+  ${A.kind==='range'?`<div class="rng"><label>с дома<input id="rf" inputmode="numeric" maxlength="4" value="${esc(A.from)}"></label><i></i><label>по дом<input id="rt" inputmode="numeric" maxlength="4" placeholder="…" value="${esc(A.to)}"></label></div><div class="f seg" style="margin-top:14px">${par('','Все')}${par('even','Чётные')}${par('odd','Нечётные')}</div>`:''}
+  ${A.kind==='houses'?`<div class="hs f w" style="margin-top:12px">${houses.map(h=>`<label><input type="checkbox" data-h="${esc(h)}" ${A.sel.has(h)?'checked':''}>${esc(h)}</label>`).join('')}</div>`:''}
+  <p class="err" id="aerr" role="alert" style="margin-top:10px"></p><p style="margin-top:14px"><b>На какую ветку?</b></p></div>
+  <div class="tiles">${S.districts.map(d=>`<button class="tile" style="background:${PAL[d.c]}" data-act="pick" data-d="${esc(d.id)}"><h3>${esc(d.name)}</h3></button>`).join('')}</div>
+  <div class="pad f w"><input id="nd" class="g" style="flex-basis:150px" placeholder="Новый район" aria-label="Новый район"><button class="k" data-act="pick">Добавить и выбрать</button></div>`;
+},
+dir(){
+  return head('Районы')+`<p class="pad">В этом порядке районы идут в списке заявок.</p>${S.districts.map((d,i)=>`<div class="d" style="--k:${PAL[d.c]}"><div class="f w"><input data-name="${esc(d.id)}" value="${esc(d.name)}" aria-label="Название района"><button data-act="up" data-d="${esc(d.id)}" ${i?'':'disabled'}>Выше</button><button data-act="color" data-d="${esc(d.id)}">Цвет</button><button data-act="del" data-d="${esc(d.id)}">Удалить</button></div>
+  ${S.rules.map((r,n)=>r.d===d.id?`<div class="f sb"><span>${esc(street(r.key))}: ${esc(scope(r))}</span><button data-act="unrule" data-n="${n}">Убрать</button></div>`:'').join('')}</div>`).join('')}
+  <div class="pad"><div class="f w"><input id="nd" class="g" style="flex-basis:150px" placeholder="Новый район" aria-label="Новый район"><button class="k" data-act="addd">Добавить</button></div><p class="err" id="derr" role="alert" style="margin:10px 0"></p>
+  <p style="margin:16px 0 10px">Копия пригодится, если сменишь телефон. В ней только районы и улицы, без заявок.</p><div class="f w"><button data-act="export">Скачать копию</button><label class="b" for="imp">Загрузить копию</label></div></div>`;
+},
+hist(){
+  return head('История')+(S.orders.length?S.orders.map(o=>`<div class="d" style="--k:${o.id===S.cur?'#ffd400':'#111'}"><h3 style="font-size:30px">${esc(title(o))}</h3><p>${o.no?'Номер '+esc(o.no.replace(/^0+/,''))+', ':''}сделано ${o.jobs.filter(j=>st(o,j).s==='done').length} из ${o.jobs.length}</p><div class="f w"><button class="k" data-act="show" data-o="${esc(o.id)}">Открыть</button><button data-act="delo" data-o="${esc(o.id)}">Удалить</button></div></div>`).join(''):'<p class="pad">Нарядов пока нет.</p>')+'<p class="pad">Хранятся последние 30 нарядов, только на этом устройстве.</p>';
+}};
+function render(){app.innerHTML=(bad?`<p class="err pad">${esc(bad)}</p>`:'')+V[view]()}
+function go(v){
+  if(v!=='main'&&!pushed){history.pushState(1,'');pushed=true}
+  if(v==='main'&&pushed){pushed=false;own=true;history.back()}
+  view=v;if(v==='main')A=null;render();scrollTo(0,0);
+}
+addEventListener('popstate',()=>{if(own){own=false;return}pushed=false;view='main';A=null;render();scrollTo(0,0)});
+function startAssign(k,houses,edit,house){A={k,houses,edit,kind:edit?'houses':'all',par:'',from:'',to:'',sel:new Set(edit?[house]:houses)};go('assign')}
+function nextAssign(){const p=pending(cur())[0];p?startAssign(p.k,p.houses,false):go('main')}
+const newDistrict=name=>{const f=S.districts.find(d=>norm(d.name)===norm(name));if(f)return f.id;const used=S.districts.map(d=>d.c),c=PAL.findIndex((_,i)=>!used.includes(i)),d={id:uid(),name,c:c<0?S.districts.length%PAL.length:c};S.districts.push(d);return d.id};
+function pick(b){
+  const err=t=>$('#aerr').textContent=t,name=$('#nd').value.trim(),{k,kind,edit}=A,r={key:k,kind};
+  if(!b.dataset.d&&!name)return err('Напиши название района.');
+  if(kind==='range'){
+    if(!/^\d*$/.test(A.from+A.to)||!(A.from||A.to))return err('Укажи номера домов цифрами, хотя бы один.');
+    r.from=+A.from||1;r.to=+A.to||0;r.par=A.par;
+    if(r.to&&r.to<r.from)return err('Первый номер должен быть меньше второго.');
+    if(!A.houses.some(h=>hits(r,h)))return err('В эту часть не попал ни один дом из наряда: '+A.houses.join(', ')+'.');
+  }
+  if(kind==='houses'){r.houses=A.houses.filter(h=>A.sel.has(h));if(!r.houses.length)return err('Отметь хотя бы один дом.')}
+  prev=JSON.stringify(S);
+  r.d=b.dataset.d||newDistrict(name);
+  if(kind==='all')S.rules=S.rules.filter(x=>x.key!==k||!edit&&x.kind!=='all');
+  if(kind==='houses')S.rules=S.rules.map(x=>x.key===k&&x.kind==='houses'?{...x,houses:x.houses.filter(h=>!r.houses.includes(h))}:x).filter(x=>x.kind!=='houses'||x.houses.length);
+  S.rules.unshift(r);save();
+  edit?go('main'):nextAssign();
+  toast(street(k)+', '+scope(r)+': '+S.districts.find(d=>d.id===r.d).name);
+}
+function loadText(){
+  const p=parse($('#txt').value);
+  if(!p.jobs.length){$('#lerr').textContent='Не нашёл ни одной заявки. Нужны строки вида «1 ГОРОД, УЛИЦА, д. 5, кв. 10».';return}
+  prev=JSON.stringify(S);
+  const id=p.no?p.no+(p.date&&'-'+p.date):uid(),old=S.orders.find(o=>o.id===id);
+  p.jobs.forEach(j=>j.id=id+':'+[j.n,j.street,j.house,j.flat].join(':'));
+  if(!p.no&&!p.date){const d=new Date();p.date=[d.getDate(),d.getMonth()+1].map(x=>String(x).padStart(2,'0')).join('.')+'.'+d.getFullYear()}
+  S.orders=[{...p,id,st:old?old.st:{},pos:old?old.pos:{},now:null},...S.orders.filter(o=>o.id!==id)].slice(0,30);
+  S.cur=id;skip=new Set();open=null;query='';save();nextAssign();toast('Прочитано: '+cnt(p.jobs.length));
+  navigator.storage?.persist?.().catch(()=>{});
+}
+async function readFile(f){const b=await f.arrayBuffer();try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){return new TextDecoder('windows-1251').decode(b)}}
+const ACT={
+  go:b=>go(b.dataset.v),back:()=>go('main'),parse:loadText,pick,
+  paste:()=>navigator.clipboard.readText().then(t=>{$('#txt').value=t;loadText()}).catch(()=>$('#lerr').textContent='Буфер недоступен. Нажми на поле и вставь текст вручную.'),
+  sort:()=>{skip=new Set();nextAssign()},skip:()=>{skip.add(A.k);nextAssign()},
+  kind:b=>{A.kind=b.dataset.k;render()},par:b=>{A.par=b.dataset.k;render()},
+  open:b=>{open=open===b.dataset.id?null:b.dataset.id;render()},
+  st:b=>{const o=cur(),id=b.dataset.id,v=b.dataset.s,on=o.st[id]?.s===v&&!!b.closest('.more');change(on?'Отметка снята':'Отмечено: '+LABEL[v].toLowerCase(),()=>put(o,id,{s:on?'':v}))},
+  now:b=>{change(null,()=>cur().now=b.dataset.id);scrollTo({top:0})},
+  mv:b=>{const o=cur(),g=groups(o).list.find(g=>g.jobs.some(j=>j.id===b.dataset.id)),ids=g.jobs.map(j=>j.id),i=ids.indexOf(b.dataset.id),n=i+ +b.dataset.by;if(n<0||n>=ids.length)return;[ids[i],ids[n]]=[ids[n],ids[i]];change(null,()=>ids.forEach((x,p)=>o.pos[x]=p))},
+  edit:b=>{const o=cur(),j=o.jobs.find(x=>x.id===b.dataset.id);startAssign(key(j),[...new Set(o.jobs.filter(x=>key(x)===key(j)).map(x=>x.house))].sort(byHouse),true,j.house)},
+  up:b=>{const i=S.districts.findIndex(d=>d.id===b.dataset.d);if(i>0)change(null,()=>S.districts.splice(i-1,0,S.districts.splice(i,1)[0]))},
+  color:b=>change(null,()=>{const d=S.districts.find(d=>d.id===b.dataset.d);d.c=(d.c+1)%PAL.length}),
+  del:b=>{const d=S.districts.find(d=>d.id===b.dataset.d);change('Удалён район '+d.name,()=>{S.rules=S.rules.filter(r=>r.d!==d.id);S.districts=S.districts.filter(x=>x!==d)})},
+  unrule:b=>change('Привязка убрана',()=>S.rules.splice(+b.dataset.n,1)),
+  addd:()=>{const v=$('#nd').value.trim();if(v)change(null,()=>newDistrict(v))},
+  show:b=>{S.cur=b.dataset.o;open=null;query='';save();go('main')},
+  delo:b=>change('Наряд удалён',()=>{S.orders=S.orders.filter(o=>o.id!==b.dataset.o);if(S.cur===b.dataset.o)S.cur=S.orders[0]?.id||null}),
+  export:()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({districts:S.districts,rules:S.rules},null,1)],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='Справочник_районов.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)ACT[b.dataset.act](b)});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='q'){query=t.value;$('#list').innerHTML=listHtml(cur())}
+  if(t.id==='rf')A.from=t.value.trim();if(t.id==='rt')A.to=t.value.trim();
+  if(t.dataset.note){put(cur(),t.dataset.note,{note:t.value});save();prev=null;$('#toast').hidden=true}
+});
+document.addEventListener('change',async e=>{const t=e.target;
+  if(t.dataset.h)t.checked?A.sel.add(t.dataset.h):A.sel.delete(t.dataset.h);
+  if(t.dataset.name){const v=t.value.trim(),d=S.districts.find(d=>d.id===t.dataset.name);if(!v||S.districts.some(x=>x!==d&&norm(x.name)===norm(v))){$('#derr').textContent='Название «'+v+'» пустое или уже занято.';t.value=d.name}else{prev=null;d.name=v;save()}}
+  if(t.id==='file'&&t.files[0]){$('#txt').value=await readFile(t.files[0]);t.value='';loadText()}
+  if(t.id==='imp'&&t.files[0]){let o=null;try{o=JSON.parse(await readFile(t.files[0]))}catch(x){}t.value='';
+    if(validDir(o))change('Справочник загружен',()=>{S.districts=colors(o.districts);S.rules=o.rules});else $('#derr').textContent='Это не копия справочника.'}
+});
+$('#undo').onclick=()=>{if(!prev)return;S=JSON.parse(prev);prev=null;save();$('#toast').hidden=true;view==='assign'?go('main'):render()};
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
