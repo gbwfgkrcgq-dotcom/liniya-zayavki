@@ -1,16 +1,27 @@
-const PRE='liniya-zayavki-',C=PRE+'v1',FILES=['./','manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+const PRE='liniya-zayavki-',C=PRE+'v2';
+const FILES=['./','index.html','style.css','lighthouse.svg','onest-latin.woff2','onest-cyrillic.woff2',
+  'manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png'];
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+  // Для новой версии берем и «./», и ресурсы с сервера, минуя прежний HTTP-кеш.
+  const cache=await caches.open(C);
+  await cache.addAll(FILES.map(url=>new Request(url,{cache:'reload'})));
+  await self.skipWaiting();
+})()));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(PRE)&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
-  const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
-  const font=/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
-  if(u.origin!==location.origin&&!font)return;
+  const r=e.request;
+  if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+  const cache=caches.open(C);
+  const net=fetch(r);
+  e.waitUntil(net.then(async response=>{
+    if(response.ok) {
+      const copy=response.clone();
+      await (await cache).put(r,copy);
+    }
+  }).catch(()=>{}));
   e.respondWith((async()=>{
-    const c=await caches.open(C),hit=await c.match(r,{ignoreSearch:!font});
-    const net=fetch(r).then(async x=>{if(x.ok||x.type==='opaque')await c.put(r,x.clone());return x});
-    e.waitUntil(net.catch(()=>{}));
+    const hit=await (await cache).match(r,{ignoreSearch:true});
     if(!hit)return net;
-    if(font)return hit;
     return Promise.race([net.catch(()=>hit),new Promise(s=>setTimeout(()=>s(hit),2500))]);
   })());
 });

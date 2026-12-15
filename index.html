@@ -2,52 +2,39 @@
 <html lang="ru"><head><meta charset="utf-8"><title>Линия: заявки по районам</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Вставь наряд, и заявки разложатся по районам со ссылками в 2ГИС.">
-<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#111111">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0c2434">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Линия"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;900&family=Sofia+Sans:wght@400;600;700&display=swap">
-<style>
-:root{color-scheme:light}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:#ffd400;color:#111;font:17px/1.4 "Sofia Sans",system-ui,-apple-system,sans-serif;overflow-x:clip}
-p,h1,h2,h3{margin:0}
-h1,h2,h3,.n{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:900;line-height:.95;overflow-wrap:anywhere}
-#app{max-width:620px;min-height:100vh;min-height:100dvh;margin:auto;background:#fff;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
-button,.b,input,select,textarea{font:inherit;color:#111;border-radius:0;min-height:46px;border:2px solid #111;background:#fff;padding:8px 14px}
-button,.b{cursor:pointer;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button:disabled{opacity:.35}
-.y{background:#ffd400;border-color:#ffd400}.k{background:#111;color:#fff}
-:focus-visible{outline:3px solid #0062d1;outline-offset:2px}.blk :focus-visible,.band:focus-visible,.tile:focus-visible{outline-color:#fff;outline-offset:-5px}
-.f{display:flex;gap:8px;align-items:center}.w{flex-wrap:wrap}.sb{justify-content:space-between}.g{flex:1 1 0}
-.blk{background:#111;color:#fff}.pad{padding:18px}
-header.blk{padding:calc(18px + env(safe-area-inset-top)) 18px 18px}
-header h1{font-size:38px}.big{font-size:56px}
-.blk .ghost{background:#111;color:#fff;border-color:#fff}
-.tools{padding:12px 18px;border-bottom:2px solid #111}.tools input{flex:1 1 130px}
-.now{background:#ffd400;padding:18px}.now h2{font-size:44px;margin:4px 0}.now .act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.now .act .b,.now .act button{padding:8px 4px}
-.now button:not(.k),.now a:not(.k){background:transparent}
-.band{padding:13px 18px;color:#fff;display:flex;align-items:end;justify-content:space-between;gap:12px}.band h3{font-size:42px}.band .n{font-size:58px}
-.st{position:relative;padding:8px 16px 8px 50px;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.st:before{content:"";position:absolute;left:24px;top:0;bottom:0;width:6px;background:var(--k)}
-.st:after{content:"";position:absolute;left:17px;top:22px;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--k);pointer-events:none}
-.st.done:after{background:var(--k)}.st.away:after,.st.later:after{border-radius:0;background:#ffd400}
-.st>button{border:0;padding:4px 0;flex:1;display:block;text-align:left;font-weight:400;background:none}
-.st b{font-size:20px}.st.done b{text-decoration:line-through}
-.tag{display:inline-block;background:#ffd400;padding:0 7px;font-weight:700}
-.more{position:relative;padding:2px 16px 18px 50px}.more:before{content:"";position:absolute;left:24px;top:0;bottom:0;width:6px;background:var(--k)}
-.more>*+*{margin-top:10px}.more textarea{width:100%;min-height:74px}
-.hot{color:#b80024;font-weight:700}.cold{color:#0055b8;font-weight:700}
-.seg button{flex:1 1 0;padding:8px 4px}
-.rng{display:flex;align-items:end;gap:10px;margin-top:16px}.rng label{width:112px;flex:none}.rng input{width:100%;font:900 60px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;border:0;border-bottom:4px solid #111;padding:0;height:66px}.rng i{flex:1;height:8px;background:#111;margin-bottom:28px}
-.hs label{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding-right:14px;font-weight:700}.hs input{width:24px;height:24px;min-height:0;accent-color:#111}
-.tiles{display:grid;grid-template-columns:1fr 1fr}.tile{color:#fff;border:0;min-height:104px;padding:12px 14px;align-items:end;justify-content:start;text-align:left}.tile h3{font-size:34px}
-.err{color:#b80024;font-weight:700}.err:empty{display:none}.err.pad{padding-bottom:0}
-textarea.in{width:100%;height:36vh;min-height:200px;margin:14px 0}
-.d{border-left:14px solid var(--k);border-bottom:2px solid #111;padding:14px}.d>*+*{margin-top:8px}.d input{flex:1 1 160px;font-weight:700}
-#toast{position:fixed;z-index:5;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:596px;margin:auto;background:#111;color:#fff;border:2px solid #ffd400;padding:10px 12px}
-</style></head><body>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<!-- Lucide, см. LICENSES.txt -->
+<svg style="display:none" aria-hidden="true">
+<symbol id="i-waves" viewBox="0 0 24 24">  <path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" />  <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" />  <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" /></symbol>
+<symbol id="i-route" viewBox="0 0 24 24">  <path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" />  <circle cx="18" cy="19" r="3" />  <circle cx="6" cy="5" r="3" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24">  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+<symbol id="i-history" viewBox="0 0 24 24">  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />  <path d="M3 3v5h5" />  <path d="M12 7v5l4 2" /></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24">  <path d="M5 12h14" />  <path d="M12 5v14" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24">  <path d="m21 21-4.34-4.34" />  <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24">  <path d="M5 12h14" />  <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24">  <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24">  <path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24">  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />  <circle cx="12" cy="10" r="3" /></symbol>
+<symbol id="i-navigation" viewBox="0 0 24 24">  <path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /></symbol>
+<symbol id="i-clock-3" viewBox="0 0 24 24">  <circle cx="12" cy="12" r="10" />  <path d="M12 6v6h4" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24">  <path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24">  <path d="M18 6 6 18" />  <path d="m6 6 12 12" /></symbol>
+<symbol id="i-clipboard-paste" viewBox="0 0 24 24">  <path d="M12 14h8" />  <path d="M16 4h2a2 2 0 0 1 2 2v2.37" />  <path d="m17 17 3-3-3-3" />  <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37" />  <rect x="8" y="2" width="8" height="4" rx="1" /></symbol>
+<symbol id="i-file-up" viewBox="0 0 24 24">  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />  <path d="M14 2v5a1 1 0 0 0 1 1h5" />  <path d="M12 12v6" />  <path d="m15 15-3-3-3 3" /></symbol>
+<symbol id="i-lock-keyhole" viewBox="0 0 24 24">  <circle cx="12" cy="16" r="1" />  <rect x="3" y="10" width="18" height="12" rx="2" />  <path d="M7 10V7a5 5 0 0 1 10 0v3" /></symbol>
+<symbol id="i-droplet" viewBox="0 0 24 24">  <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7" /></symbol>
+<symbol id="i-user-round" viewBox="0 0 24 24">  <circle cx="12" cy="8" r="5" />  <path d="M20 21a8 8 0 0 0-16 0" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24">  <circle cx="12" cy="12" r="10" />  <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="i-list-filter" viewBox="0 0 24 24">  <path d="M2 5h20" />  <path d="M6 12h12" />  <path d="M9 19h6" /></symbol>
+<symbol id="i-ellipsis" viewBox="0 0 24 24">  <circle cx="12" cy="12" r="1" />  <circle cx="19" cy="12" r="1" />  <circle cx="5" cy="12" r="1" /></symbol>
+<symbol id="i-map" viewBox="0 0 24 24">  <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" />  <path d="M15 5.764v15" />  <path d="M9 3.236v15" /></symbol>
+</svg>
 <div id="app"></div>
-<div id="toast" class="f sb" role="status" hidden><span></span><button id="undo" class="y">Вернуть</button></div>
+<div id="toast" class="f sb" role="status" hidden><span></span><button id="undo" class="y">Отменить</button><button id="dismiss" aria-label="Скрыть уведомление"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 <input id="file" type="file" accept=".txt,.csv,text/plain" hidden><input id="imp" type="file" accept=".json,application/json" hidden>
 <script>
 {
@@ -89,17 +76,19 @@ const hits=(r,h)=>r.kind==='all'||(r.kind==='houses'?r.houses.includes(h):num(h)
 const find=(rules,j)=>{const a=rules.filter(r=>r.key===key(j)&&hits(r,j.house));return a.find(r=>r.kind!=='all')||a[0]};
 const gis=j=>'https://2gis.ru/p_kamchatskiy/search/'+encodeURIComponent((/ПЕТРОПАВЛОВСК/.test(j.city)?'':cap(j.city)+', ')+nice(j.street)+', '+j.house);
 const $=s=>document.querySelector(s),KEY='liniya-zayavki-v1',app=$('#app');
-const PAL=['#d4002a','#7a2bbf','#0062d1','#a34700','#00784f','#c2006b','#00707a','#4b4f57','#5a6500','#33339c'];
+const PAL=['#ff836e','#be9aff','#76b2ff','#ffba6b','#63dfa6','#ff89bb','#55dae2','#b6cbd3','#cddd71','#9cafff'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 let S={districts:['Центр','4 км','6 км','8 км','Горизонт','Северо-Восток'].map((name,i)=>({id:'d'+i,name,c:i})),rules:[],orders:[],cur:null};
+const filters={all:'Все',left:'Осталось',done:'Готово',later:'Перенесли'};
+let searching=false,filter='all';
 let view='main',open=null,query='',prev=null,timer,skip=new Set(),A=null,bad='',pushed=false,own=false;
 const validDir=o=>o&&Array.isArray(o.districts)&&Array.isArray(o.rules)&&o.districts.every(d=>d&&typeof d.id==='string'&&typeof d.name==='string')&&o.rules.every(r=>r&&typeof r.key==='string'&&o.districts.some(d=>d.id===r.d)&&(r.kind==='all'||r.kind==='houses'&&Array.isArray(r.houses)&&r.houses.every(h=>typeof h==='string')||r.kind==='range'&&Number.isFinite(r.from)&&Number.isFinite(r.to)));
 const colors=ds=>ds.map((d,i)=>({...d,c:Number.isInteger(d.c)&&d.c>=0?d.c%PAL.length:i%PAL.length}));
 try{const o=JSON.parse(localStorage.getItem(KEY));if(validDir(o)&&Array.isArray(o.orders))S={...S,...o,districts:colors(o.districts)}}catch(e){bad='Браузер не даёт сохранять данные. Открой ссылку в Safari или Chrome, не в приватном окне.'}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));bad=''}catch(e){bad='Не удалось сохранить. После закрытия изменения пропадут.'}};
-const toast=t=>{$('#toast span').textContent=t;$('#undo').hidden=!prev;$('#toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,6000)};
-const change=(text,fn)=>{prev=JSON.stringify(S);fn();save();render();if(text)toast(text)};
+const toast=t=>{$('#toast span').textContent=t;$('#undo').hidden=!prev;$('#toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,4500)};
+const change=(text,fn)=>{$('#toast').hidden=true;prev=JSON.stringify(S);fn();save();render();if(text)toast(text)};
 const plural=(n,a,b,c)=>n+' '+(n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c);
 const cnt=n=>plural(n,'заявка','заявки','заявок');
 const tel=p=>p.replace(/^(\d)(\d{3})(\d{3})(\d\d)(\d\d)$/,'$1 $2 $3-$4-$5');
@@ -119,51 +108,117 @@ function groups(o){
 }
 const pending=o=>{const m=new Map();for(const j of groups(o).un)if(!skip.has(key(j))){m.has(key(j))||m.set(key(j),new Set());m.get(key(j)).add(j.house)}return [...m].map(([k,h])=>({k,houses:[...h].sort(byHouse)}))};
 const addr=j=>street(key(j))+', '+j.house;
-const sub=j=>[j.flat&&'кв. '+j.flat,j.note].filter(Boolean).join(', ');
 const dev=j=>[j.work&&esc(j.work),j.hot&&`<span class="hot">горячих ${esc(j.hot)}</span>`,j.cold&&`<span class="cold">холодных ${esc(j.cold)}</span>`].filter(Boolean).join(', ');
-const link=(j,c,t='2ГИС')=>`<a class="b ${c}" href="${esc(gis(j))}" target="_blank" rel="noopener noreferrer">${t}</a>`;
-const call=(j,c)=>j.phone?`<a class="b ${c}" href="tel:+7${esc(j.phone.slice(1))}">Позвонить</a>`:'';
-
-function nowCard(o,G){
+const icon=(name,size=20)=>`<svg aria-hidden="true" width="${size}" height="${size}" class="icon"><use href="#i-${name}"/></svg>`;
+const active=(o,G)=>{
   const all=G.list.flatMap(g=>g.jobs.map(j=>({j,d:g.d}))),free=all.filter(x=>!st(o,x.j).s);
-  const x=free.find(x=>x.j.id===o.now)||free[0]||all.find(x=>st(o,x.j).s==='away');
-  if(!x)return all.length&&!G.un.length?'<div class="now"><h2>Наряд закрыт</h2><p>Все заявки отмечены.</p></div>':'';
-  const {j,d}=x,s=st(o,j);
-  return `<div class="now"><p>Сейчас, ${esc(d.name)}${s.s?': '+LABEL[s.s].toLowerCase():''}</p><h2>${esc(addr(j))}</h2>
-  <p>${[j.flat&&'кв. '+esc(j.flat),j.work&&esc(j.work.toLowerCase()),j.hot&&'горячих '+esc(j.hot),j.cold&&'холодных '+esc(j.cold)].filter(Boolean).join(', ')}</p>
-  ${j.note?`<p><b>${esc(j.note)}</b></p>`:''}${s.note?`<p><b>Моя заметка: ${esc(s.note)}</b></p>`:''}
-  <p>${[j.name&&esc(cap(j.name)),j.phone&&esc(tel(j.phone))].filter(Boolean).join(', ')}</p>
-  <div class="act">${link(j,'k','Открыть в 2ГИС')}${call(j,'')}<button data-act="st" data-s="away" data-id="${esc(j.id)}">Не дома</button><button class="k" data-act="st" data-s="done" data-id="${esc(j.id)}">Сделано</button></div></div>`;
+  return free.find(x=>x.j.id===o.now)||free[0]||all.find(x=>st(o,x.j).s==='away');
+};
+const link=(j,small=false)=>`<a class="b gis ${small?'mini':''}" href="${esc(gis(j))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(addr(j))} в 2ГИС">${icon(small?'navigation':'map',small?19:20)}${small?'':'2ГИС'}</a>`;
+const call=j=>j.phone?`<a class="b phone" href="tel:+7${esc(j.phone.slice(1))}">${icon('phone',18)}Позвонить</a>`:'';
+const brand=`<div class="brand">${icon('waves',26)}Линия</div>`;
+const nav=()=>`<nav>${[['main','route','Маршрут'],['dir','layers','Районы'],['hist','history','История']].map(([v,i,t])=>`<button data-act="${v==='main'?'back':'go'}" data-v="${v}" ${view===v?'aria-current="page"':''}>${icon(i,22)}${t}</button>`).join('')}</nav>`;
+const head=t=>`<header class="blk f sb"><h1>${t}</h1><button class="ghost" aria-label="Закрыть" data-act="back">${icon('x')}</button></header>`;
+const dateName=o=>{
+  if(!o.date)return title(o);
+  const [d,m,y]=o.date.split('.');
+  const dt=new Date(+y,+m-1,+d);
+  return Number.isNaN(+dt)?title(o):dt.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+};
+const outstanding=(o,j)=>!st(o,j).s||st(o,j).s==='away';
+function hero(o){
+  const action=o
+    ? `<button data-act="go" data-v="load" aria-label="Новый наряд">${icon('plus',18)}Наряд</button>`
+    : cur()?`<button data-act="back">${icon('x',18)}Закрыть</button>`:'';
+  const top=`<div class="top f sb">${brand}${action}</div>`;
+  if(!o)return `<header class="mast">${top}<div class="dusk"><h1>Новый<br>наряд</h1></div></header>`;
+
+  const n=o.jobs.length,left=o.jobs.filter(j=>outstanding(o,j)).length;
+  const done=o.jobs.filter(j=>st(o,j).s==='done').length;
+  const progress=n<=24
+    ? Array.from({length:n},(_,i)=>`<i class="${i<done?'filled':i<n-left?'moved':''}"></i>`).join('')
+    : `<i class="continuous" style="--pct:${100*done/n}%;--marked:${100*(n-left)/n}%"></i>`;
+  return `<header class="mast">${top}
+    <div class="dusk">
+      <p>${esc(dateName(o))}</p><h1 class="${left>=100?'many':''}">${cnt(left)}</h1>
+      <p>Осталось выполнить</p>
+      <div class="track" role="img" aria-label="Сделано ${done} из ${n}, перенесено ${n-left-done}">${progress}</div>
+    </div>
+  </header>`;
 }
-function stop(o,j,canMove,i,n){
+
+const meter=j=>[j.hot&&+j.hot?`<span class="hot">${icon('droplet',15)}${esc(j.hot)} ГВС</span>`:'',j.cold&&+j.cold?`<span class="cold">${icon('droplet',15)}${esc(j.cold)} ХВС</span>`:''].filter(Boolean).join('');
+const brief=j=>[j.flat&&'Кв. '+esc(j.flat),esc(j.work)].filter(Boolean).join(' · ');
+function nowCard(o,G,x){
+  if(!x)return G.un.length?'':`<div class="now closed">${icon('circle-check',30)}<h2>Наряд закрыт</h2><p>Все заявки отмечены</p></div>`;
+  const {j,d}=x,s=st(o,j),id=esc(j.id);
+  const tag=`<div class="eyebrow live"><i></i>${s.s?'Не дома':'Сейчас'}</div>`;
+  const details=`<h2>${esc(addr(j))}</h2><div class="info f w"><span>${brief(j)}</span>${meter(j)}</div>
+  ${[j.note,s.note&&"Моя заметка · "+s.note].filter(Boolean).map(t=>`<p class="note">${esc(t)}</p>`).join('')}
+  ${j.name||j.phone?`<div class="person f">${icon('user-round',17)}${[j.name&&esc(cap(j.name)),j.phone&&esc(tel(j.phone))].filter(Boolean).join(' · ')}</div>`:''}`;
+  return `<article class="now"><div class="f caption">${tag}<span class="area">${esc(d.name)}</span><button aria-label="Подробности заявки" data-act="detail" data-id="${id}">${icon('ellipsis',23)}</button></div>
+  ${details}
+  <div class="act ${j.phone?'':'single'}">${link(j)}${call(j)}<button class="awayBtn" data-act="st" data-s="${s.s?'later':'away'}" data-id="${id}">${icon('clock-3',18)}${s.s?'Перенести':'Не дома'}</button><button class="doneBtn" data-act="st" data-s="done" data-id="${id}">${icon('check',22)}Сделано</button></div></article>`;
+}
+function stop(o,j,canMove,i,n,current){
   const s=st(o,j),id=esc(j.id),op=open===j.id;
-  return `<div class="st ${s.s||''}"><button data-act="open" data-id="${id}" aria-expanded="${op}"><b>${esc(addr(j))}</b><br>${esc(sub(j))}${s.s&&s.s!=='done'?` <span class="tag">${LABEL[s.s]}</span>`:''}${s.note?`<br>Моя заметка: ${esc(s.note)}`:''}</button>${link(j,'k')}</div>`+(!op?'':`<div class="more"><p>${dev(j)}</p><p>${[j.name&&esc(cap(j.name)),j.phone?esc(tel(j.phone)):'Телефона нет'].filter(Boolean).join(', ')}</p>
+  const marker=s.s==='done'?icon('check',14):s.s?icon('clock-3',15):current?icon('navigation',16):icon('map-pin',17);
+  const subline=[brief(j),j.note&&esc(j.note)].filter(Boolean).join(' · ');
+  return `<div class="item ${s.s||''} ${current?'selected':''}"><div class="st"><button data-act="open" data-id="${id}" aria-expanded="${op}"><span class="marker">${marker}</span><span class="desc"><b>${esc(addr(j))}</b>${subline?`<small>${subline}</small>`:''}${s.s&&s.s!=='done'?`<span class="tag">${LABEL[s.s]}</span>`:''}${s.note?`<small>Моя заметка · ${esc(s.note)}</small>`:''}</span>${icon('chevron-down',17)}</button>${link(j,true)}</div>`+(!op?'':`<div class="more"><p>${dev(j)}</p><p>${[j.name&&esc(cap(j.name)),j.phone?esc(tel(j.phone)):'Телефона нет'].filter(Boolean).join(', ')}</p>
   <div class="f w">${['done','away','later'].map(x=>`<button class="${s.s===x?'y':''}" aria-pressed="${s.s===x}" data-act="st" data-s="${x}" data-id="${id}">${x==='later'?'Перенести':LABEL[x]}</button>`).join('')}</div>
   <textarea data-note="${id}" placeholder="Моя заметка" aria-label="Моя заметка">${esc(s.note||'')}</textarea>
-  <div class="f w">${call(j,'')}${canMove&&!s.s?`<button data-act="now" data-id="${id}">Ехать сюда</button>`:''}${canMove?`<button data-act="mv" data-by="-1" data-id="${id}" ${i?'':'disabled'}>Выше</button><button data-act="mv" data-by="1" data-id="${id}" ${i<n-1?'':'disabled'}>Ниже</button>`:''}<button data-act="edit" data-id="${id}">Район</button></div></div>`);
+  <div class="f w">${call(j)}${canMove&&!s.s?`<button data-act="now" data-id="${id}">Ехать сюда</button>`:''}${canMove?`<button data-act="mv" data-by="-1" data-id="${id}" ${i?'':'disabled'}>Выше</button><button data-act="mv" data-by="1" data-id="${id}" ${i<n-1?'':'disabled'}>Ниже</button>`:''}<button data-act="edit" data-id="${id}">Район</button></div></div>`)+'</div>';
 }
+
 function listHtml(o){
-  const G=groups(o),q=query.trim().toLowerCase().replace(/ё/g,'е'),dg=q.replace(/\D/g,'');
-  const ok=j=>!q||[addr(j),'кв. '+j.flat,j.name,j.note,st(o,j).note||''].join(' ').toLowerCase().replace(/ё/g,'е').includes(q)||/^[\d\s+()\-]+$/.test(q)&&dg.length>2&&j.phone.includes(dg.replace(/^[78](?=\d{3})/,''));
-  const sec=(name,k,jobs,mv)=>{const vis=jobs.filter(ok),left=jobs.filter(j=>st(o,j).s!=='done').length;return vis.length?`<section><div class="band" style="background:${k}"><h3>${esc(name)}</h3><span class="n" aria-label="осталось ${left}">${left}</span></div><div style="--k:${k}">${vis.map(j=>stop(o,j,mv&&!q,jobs.indexOf(j),jobs.length)).join('')}</div></section>`:''};
+  const G=groups(o), x=active(o,G);
+  const q=query.trim().toLowerCase().replace(/ё/g,'е'),dg=q.replace(/\D/g,'');
+  const ok=j=>{
+    if(!q)return filter==='all'||(filter==='left'?outstanding(o,j):st(o,j).s===filter);
+    const text=[addr(j),'кв. '+j.flat,j.name,j.note,st(o,j).note||''].join(' ');
+    return text.toLowerCase().replace(/ё/g,'е').includes(q)||
+      /^[\d\s+()\-]+$/.test(q)&&dg.length>2&&j.phone.includes(dg.replace(/^[78](?=\d{3})/,''));
+  };
+  const sec=(name,k,jobs,mv)=>{
+    const rows=jobs.map((j,i)=>ok(j)?stop(o,j,mv&&!q&&filter==='all',i,jobs.length,x?.j===j):'').filter(Boolean);
+    if(!rows.length)return '';
+    const left=jobs.filter(j=>outstanding(o,j)).length;
+    const count=q||filter!=='all'?cnt(rows.length):left?'Осталось '+left:'Закрыто';
+    return `<section style="--k:${k}">
+      <div class="band"><h3>${esc(name)}</h3><span class="n">${count}</span></div>
+      ${rows.join('')}
+    </section>`;
+  };
+  const groupsHtml=G.list.map(g=>sec(g.d.name,PAL[g.d.c],g.jobs,true)).join('')+sec('Без района','var(--muted)',G.un,false);
+  const rows=groupsHtml||'<p class="pad">Ничего не нашлось.</p>';
+  if(searching)return rows;
   const un=new Set(G.un.map(key)).size;
-  const h=G.list.map(g=>sec(g.d.name,PAL[g.d.c],g.jobs,true)).join('')+sec('Без района','#111',G.un,false);
-  return (q?'':(un?`<div class="pad"><button class="k" style="width:100%" data-act="sort">Выбрать районы: ${plural(un,'улица','улицы','улиц')}</button></div>`:'')+nowCard(o,G))+(h||'<p class="pad">Ничего не нашлось.</p>');
+  const assign=un?`<div class="pad"><button class="k" style="width:100%" data-act="sort">Выбрать районы · ${plural(un,'улица','улицы','улиц')}</button></div>`:'';
+  const bar=`<div class="listHead f sb"><h2>Маршрут</h2>
+    <div class="f">
+      <label class="cycle">${icon('list-filter',20)}${filters[filter]}
+        <select id="filter" aria-label="Фильтр заявок">
+          ${Object.entries(filters).map(([v,t])=>`<option value="${v}" ${filter===v?'selected':''}>${t}</option>`).join('')}
+        </select>
+      </label>
+      <button aria-label="Поиск" data-act="search">${icon('search',21)}</button>
+    </div>
+  </div>`;
+  return assign+nowCard(o,G,x)+bar+rows;
 }
-const head=(t,back=true,extra='')=>`<header class="blk f sb"><h1>${t}</h1>${back?'<button class="ghost" data-act="back">Закрыть</button>':extra}</header>`;
+
 const V={
 main(){
   const o=cur();if(!o)return V.load();
-  const done=o.jobs.filter(j=>st(o,j).s==='done').length;
-  return `<header class="blk f sb"><div><h1>${esc(title(o))}</h1><p>Сделано ${done} из ${o.jobs.length}</p></div><button class="y" data-act="go" data-v="load">Новый наряд</button></header>
-  <div class="tools f w"><input id="q" type="search" placeholder="Адрес или телефон" aria-label="Поиск" value="${esc(query)}"><button data-act="go" data-v="dir">Районы</button><button data-act="go" data-v="hist">История</button></div>
-  ${o.miss.length?`<p class="err pad">Не удалось прочитать строки: ${o.miss.join(', ')}. Проверь их в исходном наряде.</p>`:''}<div id="list">${listHtml(o)}</div>`;
+  return `${searching?`<div class="search f">${icon('search',21)}<input id="q" type="search" placeholder="Адрес или телефон" aria-label="Поиск" value="${esc(query)}"><button data-act="search" aria-label="Закрыть поиск">${icon('x')}</button></div>`:hero(o)}
+  ${o.miss.length?`<p class="err pad">Не удалось прочитать строки · ${o.miss.join(', ')}. Проверь их в исходном наряде.</p>`:''}<div id="list">${listHtml(o)}</div>`;
 },
 load(){
-  return head('Новый наряд',!!cur(),'<button class="ghost" data-act="go" data-v="dir">Районы</button>')+`<div class="pad"><p>Скопируй наряд целиком и вставь сюда.</p><textarea id="txt" class="in" aria-label="Текст наряда" placeholder="Текст наряда"></textarea>
-  <p class="err" id="lerr" role="alert"></p><div class="f w" style="margin-top:10px"><button class="y g" style="flex-basis:100%;min-height:58px" data-act="parse">Разложить по районам</button><button data-act="paste">Вставить из буфера</button><label class="b" for="file">Открыть файл</label></div>
-  <p style="margin-top:16px">Наряды хранятся только на этом устройстве.</p></div>`;
+  return hero(null)+`<div class="pad import"><p>Скопируй наряд целиком и вставь сюда.</p><textarea id="txt" class="in" aria-label="Текст наряда" placeholder="Текст наряда" spellcheck="false"></textarea>
+  <p class="err" id="lerr" role="alert"></p><div class="actions"><button class="y" data-act="parse">Разложить по районам ${icon('arrow-right')}</button><button data-act="paste">${icon('clipboard-paste')}Вставить</button><label class="b" for="file">${icon('file-up')}Из файла</label></div>
+  <p class="f hint">${icon('lock-keyhole',17)}Наряды хранятся только в этом браузере.</p></div>`;
 },
+
 assign(){
   const {k,houses,edit}=A,seg=(v,t)=>`<button class="${A.kind===v?'k':''}" aria-pressed="${A.kind===v}" data-act="kind" data-k="${v}">${t}</button>`,par=(v,t)=>`<button class="${A.par===v?'k':''}" aria-pressed="${A.par===v}" data-act="par" data-k="${v}">${t}</button>`;
   const left=edit?0:pending(cur()).length;
@@ -171,26 +226,38 @@ assign(){
   <div class="pad"><div class="f seg">${seg('all',!edit&&S.rules.some(r=>r.key===k)?'Остальная':'Вся улица')}${seg('range','Часть')}${seg('houses','Дома')}</div>
   ${A.kind==='range'?`<div class="rng"><label>с дома<input id="rf" inputmode="numeric" maxlength="4" value="${esc(A.from)}"></label><i></i><label>по дом<input id="rt" inputmode="numeric" maxlength="4" placeholder="…" value="${esc(A.to)}"></label></div><div class="f seg" style="margin-top:14px">${par('','Все')}${par('even','Чётные')}${par('odd','Нечётные')}</div>`:''}
   ${A.kind==='houses'?`<div class="hs f w" style="margin-top:12px">${houses.map(h=>`<label><input type="checkbox" data-h="${esc(h)}" ${A.sel.has(h)?'checked':''}>${esc(h)}</label>`).join('')}</div>`:''}
-  <p class="err" id="aerr" role="alert" style="margin-top:10px"></p><p style="margin-top:14px"><b>На какую ветку?</b></p></div>
-  <div class="tiles">${S.districts.map(d=>`<button class="tile" style="background:${PAL[d.c]}" data-act="pick" data-d="${esc(d.id)}"><h3>${esc(d.name)}</h3></button>`).join('')}</div>
-  <div class="pad f w"><input id="nd" class="g" style="flex-basis:150px" placeholder="Новый район" aria-label="Новый район"><button class="k" data-act="pick">Добавить и выбрать</button></div>`;
+  <p class="err" id="aerr" role="alert" style="margin-top:10px"></p><p style="margin-top:14px"><b>Выбери район</b></p></div>
+  <div class="tiles">${S.districts.map(d=>`<button class="tile" style="--k:${PAL[d.c]}" data-act="pick" data-d="${esc(d.id)}"><h3>${esc(d.name)}</h3></button>`).join('')}</div>
+  <div class="pad f w"><input id="nd" class="g" style="flex-basis:115px" placeholder="Новый район" aria-label="Новый район"><button class="k" data-act="pick">Добавить и выбрать</button></div>`;
 },
 dir(){
-  return head('Районы')+`<p class="pad">В этом порядке районы идут в списке заявок.</p>${S.districts.map((d,i)=>`<div class="d" style="--k:${PAL[d.c]}"><div class="f w"><input data-name="${esc(d.id)}" value="${esc(d.name)}" aria-label="Название района"><button data-act="up" data-d="${esc(d.id)}" ${i?'':'disabled'}>Выше</button><button data-act="color" data-d="${esc(d.id)}">Цвет</button><button data-act="del" data-d="${esc(d.id)}">Удалить</button></div>
+  return head('Районы')+`<p class="pad">Порядок районов задаёт маршрут.</p>${S.districts.map((d,i)=>`<div class="d" style="--k:${PAL[d.c]}"><div class="f w"><input data-name="${esc(d.id)}" value="${esc(d.name)}" aria-label="Название района"><button data-act="up" data-d="${esc(d.id)}" ${i?'':'disabled'}>Выше</button><button data-act="color" data-d="${esc(d.id)}">Цвет</button><button data-act="del" data-d="${esc(d.id)}">Удалить</button></div>
   ${S.rules.map((r,n)=>r.d===d.id?`<div class="f sb"><span>${esc(street(r.key))}: ${esc(scope(r))}</span><button data-act="unrule" data-n="${n}">Убрать</button></div>`:'').join('')}</div>`).join('')}
-  <div class="pad"><div class="f w"><input id="nd" class="g" style="flex-basis:150px" placeholder="Новый район" aria-label="Новый район"><button class="k" data-act="addd">Добавить</button></div><p class="err" id="derr" role="alert" style="margin:10px 0"></p>
+  <div class="pad"><div class="f w"><input id="nd" class="g" style="flex-basis:115px" placeholder="Новый район" aria-label="Новый район"><button class="k" data-act="addd">Добавить</button></div><p class="err" id="derr" role="alert" style="margin:10px 0"></p>
   <p style="margin:16px 0 10px">Копия пригодится, если сменишь телефон. В ней только районы и улицы, без заявок.</p><div class="f w"><button data-act="export">Скачать копию</button><label class="b" for="imp">Загрузить копию</label></div></div>`;
 },
 hist(){
-  return head('История')+(S.orders.length?S.orders.map(o=>`<div class="d" style="--k:${o.id===S.cur?'#ffd400':'#111'}"><h3 style="font-size:30px">${esc(title(o))}</h3><p>${o.no?'Номер '+esc(o.no.replace(/^0+/,''))+', ':''}сделано ${o.jobs.filter(j=>st(o,j).s==='done').length} из ${o.jobs.length}</p><div class="f w"><button class="k" data-act="show" data-o="${esc(o.id)}">Открыть</button><button data-act="delo" data-o="${esc(o.id)}">Удалить</button></div></div>`).join(''):'<p class="pad">Нарядов пока нет.</p>')+'<p class="pad">Хранятся последние 30 нарядов, только на этом устройстве.</p>';
+  return head('История')+(S.orders.length?S.orders.map(o=>`<div class="d" style="--k:${o.id===S.cur?'var(--accent)':'var(--line)'}"><h3>${esc(title(o))}</h3><p>${o.no?'Номер '+esc(o.no.replace(/^0+/,''))+', ':''}сделано ${o.jobs.filter(j=>st(o,j).s==='done').length} из ${o.jobs.length}</p><div class="f w"><button class="k" data-act="show" data-o="${esc(o.id)}">Открыть</button><button data-act="delo" data-o="${esc(o.id)}">Удалить</button></div></div>`).join(''):'<p class="pad">Нарядов пока нет.</p>')+'<p class="pad">Хранятся последние 30 нарядов, только на этом устройстве.</p>';
 }};
-function render(){app.innerHTML=(bad?`<p class="err pad">${esc(bad)}</p>`:'')+V[view]()}
+
+function render(){
+  app.className=view;
+  const menu=['main','dir','hist'].includes(view)?nav():'';
+  app.innerHTML=(bad?`<p class="err pad">${esc(bad)}</p>`:'')+V[view]()+menu;
+}
+function reveal(){
+  const el=document.querySelector('.st [aria-expanded="true"]');
+  if(el)el.closest('.item').scrollIntoView({block:'nearest'});
+}
+
 function go(v){
+  searching=false;query='';filter='all';
+  $('#toast').hidden=true;
   if(v!=='main'&&!pushed){history.pushState(1,'');pushed=true}
   if(v==='main'&&pushed){pushed=false;own=true;history.back()}
   view=v;if(v==='main')A=null;render();scrollTo(0,0);
 }
-addEventListener('popstate',()=>{if(own){own=false;return}pushed=false;view='main';A=null;render();scrollTo(0,0)});
+addEventListener('popstate',()=>{if(own){own=false;return}pushed=false;searching=false;query='';filter='all';view='main';A=null;render();scrollTo(0,0)});
 function startAssign(k,houses,edit,house){A={k,houses,edit,kind:edit?'houses':'all',par:'',from:'',to:'',sel:new Set(edit?[house]:houses)};go('assign')}
 function nextAssign(){const p=pending(cur())[0];p?startAssign(p.k,p.houses,false):go('main')}
 const newDistrict=name=>{const f=S.districts.find(d=>norm(d.name)===norm(name));if(f)return f.id;const used=S.districts.map(d=>d.c),c=PAL.findIndex((_,i)=>!used.includes(i)),d={id:uid(),name,c:c<0?S.districts.length%PAL.length:c};S.districts.push(d);return d.id};
@@ -225,13 +292,15 @@ function loadText(){
 }
 async function readFile(f){const b=await f.arrayBuffer();try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){return new TextDecoder('windows-1251').decode(b)}}
 const ACT={
+  search:()=>{searching=!searching;query='';filter='all';render();scrollTo(0,0);$('#q')?.focus()},
+  detail:b=>{filter='all';open=b.dataset.id;render();reveal()},
   go:b=>go(b.dataset.v),back:()=>go('main'),parse:loadText,pick,
-  paste:()=>navigator.clipboard.readText().then(t=>{$('#txt').value=t;loadText()}).catch(()=>$('#lerr').textContent='Буфер недоступен. Нажми на поле и вставь текст вручную.'),
+  paste:()=>Promise.resolve().then(()=>navigator.clipboard.readText()).then(t=>{$('#txt').value=t;loadText()}).catch(()=>$('#lerr').textContent='Буфер недоступен. Нажми на поле и вставь текст вручную.'),
   sort:()=>{skip=new Set();nextAssign()},skip:()=>{skip.add(A.k);nextAssign()},
   kind:b=>{A.kind=b.dataset.k;render()},par:b=>{A.par=b.dataset.k;render()},
-  open:b=>{open=open===b.dataset.id?null:b.dataset.id;render()},
+  open:b=>{open=open===b.dataset.id?null:b.dataset.id;render();reveal()},
   st:b=>{const o=cur(),id=b.dataset.id,v=b.dataset.s,on=o.st[id]?.s===v&&!!b.closest('.more');change(on?'Отметка снята':'Отмечено: '+LABEL[v].toLowerCase(),()=>put(o,id,{s:on?'':v}))},
-  now:b=>{change(null,()=>cur().now=b.dataset.id);scrollTo({top:0})},
+  now:b=>{change(null,()=>{cur().now=b.dataset.id;query='';filter='all';searching=false});scrollTo({top:0})},
   mv:b=>{const o=cur(),g=groups(o).list.find(g=>g.jobs.some(j=>j.id===b.dataset.id)),ids=g.jobs.map(j=>j.id),i=ids.indexOf(b.dataset.id),n=i+ +b.dataset.by;if(n<0||n>=ids.length)return;[ids[i],ids[n]]=[ids[n],ids[i]];change(null,()=>ids.forEach((x,p)=>o.pos[x]=p))},
   edit:b=>{const o=cur(),j=o.jobs.find(x=>x.id===b.dataset.id);startAssign(key(j),[...new Set(o.jobs.filter(x=>key(x)===key(j)).map(x=>x.house))].sort(byHouse),true,j.house)},
   up:b=>{const i=S.districts.findIndex(d=>d.id===b.dataset.d);if(i>0)change(null,()=>S.districts.splice(i-1,0,S.districts.splice(i,1)[0]))},
@@ -250,14 +319,16 @@ document.addEventListener('input',e=>{const t=e.target;
   if(t.dataset.note){put(cur(),t.dataset.note,{note:t.value});save();prev=null;$('#toast').hidden=true}
 });
 document.addEventListener('change',async e=>{const t=e.target;
+  if(t.id==='filter'){filter=t.value;$('#list').innerHTML=listHtml(cur())}
   if(t.dataset.h)t.checked?A.sel.add(t.dataset.h):A.sel.delete(t.dataset.h);
   if(t.dataset.name){const v=t.value.trim(),d=S.districts.find(d=>d.id===t.dataset.name);if(!v||S.districts.some(x=>x!==d&&norm(x.name)===norm(v))){$('#derr').textContent='Название «'+v+'» пустое или уже занято.';t.value=d.name}else{prev=null;d.name=v;save()}}
   if(t.id==='file'&&t.files[0]){$('#txt').value=await readFile(t.files[0]);t.value='';loadText()}
   if(t.id==='imp'&&t.files[0]){let o=null;try{o=JSON.parse(await readFile(t.files[0]))}catch(x){}t.value='';
     if(validDir(o))change('Справочник загружен',()=>{S.districts=colors(o.districts);S.rules=o.rules});else $('#derr').textContent='Это не копия справочника.'}
 });
+$('#dismiss').onclick=()=>$('#toast').hidden=true;
 $('#undo').onclick=()=>{if(!prev)return;S=JSON.parse(prev);prev=null;save();$('#toast').hidden=true;view==='assign'?go('main'):render()};
 render();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script></body></html>

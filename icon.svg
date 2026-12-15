@@ -1,7 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#ffd400"/>
-<g fill="none" stroke-width="34"><path d="M-20 338H120Q170 338 205 303L256 252" stroke="#d4002a"/><path d="M-20 384H140Q190 384 225 349L276 298" stroke="#0062d1"/><path d="M-20 430H160Q210 430 245 395L296 344" stroke="#00784f"/></g>
-<path d="M286 72C250 138 168 206 168 290A118 118 0 0 0 404 290C404 206 322 138 286 72Z" fill="#fff" stroke="#111" stroke-width="26" stroke-linejoin="round"/>
-<path d="M286 98C256 150 182 212 182 290A104 104 0 0 0 390 290C390 212 316 150 286 98Z" fill="#1683ff"/>
-<path d="M214 262Q224 218 254 184" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".85"/>
-<circle cx="250" cy="288" r="25" fill="#fff"/><circle cx="324" cy="288" r="25" fill="#fff"/><circle cx="257" cy="290" r="13" fill="#111"/><circle cx="331" cy="290" r="13" fill="#111"/>
-<path d="M252 334Q288 372 324 334Z" fill="#111" stroke="#111" stroke-width="8" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#655983"/><stop offset=".46" stop-color="#e58275"/><stop offset=".78" stop-color="#ffc282"/></linearGradient>
+  <linearGradient id="beam"><stop stop-color="#fffdd5" stop-opacity="0"/><stop offset="1" stop-color="#fffdd5" stop-opacity=".85"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h512v512H0z"/>
+<circle cx="163" cy="299" r="95" fill="#ffdd9c"/>
+<path fill="#173344" d="M0 331h226l47-20 100-9 139-52v262H0z"/>
+<path fill="#ffdaa3" d="M270 184h88l24 152H247z"/>
+<path fill="#ce4940" d="M263 230h103l8 49H255z"/>
+<path fill="#1e293c" d="M249 172h129v23H249zM266 119h94v60h-94zM250 126l63-49 64 49zM303 61h20v36h-20zM296 295h30v46h-30z"/>
+<path fill="url(#beam)" d="M0 39l304 103v18L0 190z"/>
+<path fill="#fff5c3" d="M278 135h56v29h-56z"/>
+<path fill="#0c2434" d="M0 368l201-9 53-32 119-14 139 20v179H0z"/>
+<path fill="none" stroke="#ffa676" stroke-linecap="round" stroke-width="14" d="M116 384q35-19 70 0t70 0 70 0 70 0"/>
+</svg>
